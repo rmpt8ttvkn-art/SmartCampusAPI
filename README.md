@@ -28,40 +28,40 @@ GET /sensors/{id}
 GET /sensors/{id}/readings  
 POST /sensors/{id}/readings  
 
-# 1. Get all rooms
+### 1. Get all rooms
 curl http://localhost:8080/StudentApiDAO/rest/rooms
 
-# 2. Get one room
+### 2. Get one room
 curl http://localhost:8080/StudentApiDAO/rest/rooms/LIB-301
 
-# 3. Create a new room
+### 3. Create a new room
 curl -X POST http://localhost:8080/StudentApiDAO/rest/rooms \
 -H "Content-Type: application/json" \
 -d '{"id":"SCI-101","name":"Science Room","capacity":50,"sensorIds":[]}'
 
-# 4. Try deleting a room with sensors - returns 409
+### 4. Try deleting a room with sensors - returns 409
 curl -X DELETE http://localhost:8080/StudentApiDAO/rest/rooms/LIB-301
 
-# 5. Get all sensors
+### 5. Get all sensors
 curl http://localhost:8080/StudentApiDAO/rest/sensors
 
-# 6. Filter sensors by type
+### 6. Filter sensors by type
 curl "http://localhost:8080/StudentApiDAO/rest/sensors?type=CO2"
 
-# 7. Create a sensor with invalid room - returns 422
+### 7. Create a sensor with invalid room - returns 422
 curl -X POST http://localhost:8080/StudentApiDAO/rest/sensors \
 -H "Content-Type: application/json" \
 -d '{"id":"TEST-001","type":"CO2","status":"ACTIVE","currentValue":10,"roomId":"FAKE-999"}'
 
-# 8. Get readings for a sensor
+### 8. Get readings for a sensor
 curl http://localhost:8080/StudentApiDAO/rest/sensors/TEMP-001/readings
 
-# 9. Add reading to a sensor
+### 9. Add reading to a sensor
 curl -X POST http://localhost:8080/StudentApiDAO/rest/sensors/TEMP-001/readings \
 -H "Content-Type: application/json" \
 -d '{"id":"R1","timestamp":1710000000000,"value":23.5}'
 
-# 10. Empty body test - returns clean 500 JSON
+### 10. Empty body test - returns clean 500 JSON
 curl -X POST http://localhost:8080/StudentApiDAO/rest/sensors/TEMP-001/readings \
 -H "Content-Type: application/json"
 
